@@ -1,0 +1,182 @@
+* {
+  font-family: "JetBrainsMono Nerd Font", "Font Awesome 6 Free", sans-serif;
+  font-size: 14px;
+  font-weight: 500;
+  min-height: 0;
+}
+
+window#waybar {
+  background: transparent;
+}
+
+/* Remove default container backgrounds */
+.modules-left,
+.modules-center,
+.modules-right {
+  background: transparent;
+  margin: 0;
+  padding: 0;
+}
+
+/* Individual module containers - standalone pills */
+#custom-arch,
+#custom-screenshot,
+#custom-media,
+#custom-weather,
+#temperature,
+#pulseaudio,
+#network,
+#battery,
+#clock,
+#custom-notification {
+  background: rgba(30, 30, 46, 0.9);
+  border-radius: 20px;
+  padding: 6px 16px;
+  margin: 0 4px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: #cdd6f4;
+}
+
+/* Arch logo module */
+#custom-arch {
+  color: #89b4fa;
+  font-size: 24px;
+  padding: 6px 8px 6px 0px;
+}
+
+#custom-arch:hover {
+  color: #b4befe;
+  background: rgba(137, 180, 250, 0.1);
+}
+
+/* Media player module */
+#custom-media {
+  color: #89b4fa;
+}
+
+#custom-media.playing {
+  color: #89b4fa;
+}
+
+#custom-media.paused {
+  color: rgba(137, 180, 250, 0.5);
+}
+
+/* Weather module */
+#custom-weather {
+  color: #f9e2af;
+}
+
+#temperature {
+  color: #f38ba8;
+}
+
+/* Workspace container - standalone */
+#workspaces {
+  background: rgba(30, 30, 46, 0.9);
+  border-radius: 20px;
+  padding: 4px 8px;
+  margin: 0 4px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+#workspaces button {
+  padding: 6px 14px;
+  margin: 0 2px;
+  border-radius: 12px;
+  background: transparent;
+  color: #6c7086;
+  border: none;
+  transition: all 0.2s ease;
+  min-width: 40px;
+}
+
+#workspaces button:hover {
+  background: rgba(255, 255, 255, 0.05);
+  color: #cdd6f4;
+}
+
+/* Active workspace with solid colors */
+#workspaces button.active {
+  padding: 6px 24px;
+  min-width: 80px;
+  font-weight: 700;
+}
+
+/* Workspace-specific colors using nth-child */
+#workspaces button:nth-child(1).active {
+  background: #89b4fa;
+  color: #1e1e2e;
+}
+
+#workspaces button:nth-child(2).active {
+  background: #a6e3a1;
+  color: #1e1e2e;
+}
+
+#workspaces button:nth-child(3).active {
+  background: #f9e2af;
+  color: #1e1e2e;
+}
+
+#workspaces button:nth-child(4).active {
+  background: #f5c2e7;
+  color: #1e1e2e;
+}
+
+#workspaces button:nth-child(5).active {
+  background: #fab387;
+  color: #1e1e2e;
+}
+
+#workspaces button.urgent {
+  background: #f38ba8;
+  color: #1e1e2e;
+}
+
+/* Right side modules - specific colors */
+#pulseaudio {
+  color: #89dceb;
+}
+
+#network {
+  color: #a6e3a1;
+}
+
+#battery {
+  color: #f9e2af;
+}
+
+#battery.charging {
+  color: #a6e3a1;
+}
+
+#battery.warning:not(.charging) {
+  color: #fab387;
+}
+
+#battery.critical:not(.charging) {
+  color: #f38ba8;
+  animation: blink 1s linear infinite;
+}
+
+#clock {
+  color: #cba6f7;
+  font-weight: 600;
+}
+
+#custom-notification {
+  color: #f5c2e7;
+}
+
+/* Tooltips */
+tooltip {
+  background: rgba(30, 30, 46, 0.95);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 12px;
+  padding: 8px 12px;
+}
+
+tooltip label {
+  color: #cdd6f4;
+}

@@ -1,0 +1,16 @@
+tmux/plugins/
+
+alacritty/themes/
+*.bak
+
+nvim/.local/
+nvim/plugin/
+nvim/undo/
+nvim/swap/
+nvim/backup/
+nvim/session/
+
+.cache/
+.cache/**
+*.cache
+

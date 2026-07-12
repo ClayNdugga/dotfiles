@@ -1,0 +1,133 @@
+{
+  "layer": "top",
+  "position": "top",
+  "height": 40,
+  "spacing": 8,
+  "margin-top": 8,
+  "margin-left": 12,
+  "margin-right": 12,
+
+  "modules-left": [
+    "custom/arch",
+	 "custom/screenshot",
+    "custom/media",
+    "custom/weather"
+  ],
+
+  "modules-center": [
+    "hyprland/workspaces"
+  ],
+
+  "modules-right": [
+    "pulseaudio",
+    "network",
+    "battery",
+    "clock",
+    "custom/notification"
+  ],
+
+	"custom/arch": {
+	  "format": "  ",
+	  "on-click": "alacritty -e bash -c 'yay -Syu; exec bash'",
+	  "tooltip-format": "Update system packages (pacman + AUR)"
+	},
+  "custom/screenshot": {
+    "format": "  ",
+    "on-click": "grim -g \"$(slurp)\" - | wl-copy",
+    "tooltip-format": "Take a screenshot (select region)"
+  },
+  "custom/media": {
+    "format": "{}",
+    "return-type": "json",
+    "max-length": 40,
+    "exec": "playerctl -a metadata --format '{\"text\": \"{{artist}} — {{title}}\", \"tooltip\": \"{{playerName}} : {{markup_escape(title)}}\", \"alt\": \"{{status}}\", \"class\": \"{{status}}\"}' -F 2>/dev/null",
+    "on-click": "playerctl play-pause",
+    "exec-if": "playerctl status 2>/dev/null | grep -E 'Playing|Paused'"
+  },
+
+  "custom/weather": {
+    "format": " {}",
+    "exec": "curl -s 'wttr.in/?format=%t' 2>/dev/null || echo 'NA °C'",
+    "interval": 600,
+    "return-type": "text"
+  },
+
+  "hyprland/workspaces": {
+    "format": "{icon}",
+    "on-click": "activate",
+    "all-outputs": false,
+    "active-only": false,
+    "format-icons": {
+      "1": "",
+      "2": "",
+      "3": "",
+      "4": "",
+      "5": ""
+    },
+    "persistent-workspaces": {
+		 "*": 5 
+    }
+  },
+
+  "pulseaudio": {
+    "format": "  {volume}%",
+    "format-muted": "󰝟 {volume}%",
+    "format-icons": {
+      "default": ["", "", ""],
+      "headphone": "󰋋",
+      "headset": "󰋎",
+      "bluetooth": "󰂯 󰋋"
+    },
+    "on-click": "pavucontrol"
+  },
+
+  "network": {
+    "format-wifi": "  {essid}",
+    "format-ethernet": "󰈀 {ifname}",
+    "format-disconnected": "󰤭 Disconnected",
+    "tooltip-format": "{ifname}: {ipaddr}/{cidr}",
+    "on-click": "nm-connection-editor"
+  },
+
+  "battery": {
+	  "states": {
+		  "warning": 30,
+		  "critical": 15
+	  },
+	  "format": "{icon} {capacity}%",
+	  "format-charging": "󰂄 {capacity}%",
+	  "format-plugged": "󰂄  {capacity}%",
+	  "format-icons": [
+		  "󰁻",
+		  "󰁼",
+		  "󰁾",
+		  "󰂀",
+		  "󰂂",
+		  "󰁹"
+	  ],
+  },
+
+  "clock": {
+    "format": " {:%I:%M %p}",
+    "tooltip-format": "<tt><small>{calendar}</small></tt>",
+    "calendar": {
+      "mode": "month",
+      "mode-mon-col": 3,
+      "weeks-pos": "right",
+      "on-scroll": 1,
+      "format": {
+        "months": "<span color='#ffead3'><b>{}</b></span>",
+        "days": "<span color='#ecc6d9'><b>{}</b></span>",
+        "weeks": "<span color='#99ffdd'><b>W{}</b></span>",
+        "weekdays": "<span color='#ffcc66'><b>{}</b></span>",
+        "today": "<span color='#ff6699'><b><u>{}</u></b></span>"
+      }
+    }
+  },
+
+  "custom/notification": {
+    "format": "",
+    "on-click": "swaync-client -t",
+    "tooltip": false
+  }
+}

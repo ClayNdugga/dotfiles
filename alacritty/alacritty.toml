@@ -1,0 +1,18 @@
+
+
+# [general]
+# import = [
+#     "~/.config/alacritty/themes/themes/monokai_pro.toml"
+# ]
+#
+[window]
+opacity = 0.85
+
+
+# [font]
+# normal = { family = "JetBrainsMono Nerd Font" }
+
+[[keyboard.bindings]]
+key = "Return"
+mods = "Shift"
+chars = "\u001B\r"
