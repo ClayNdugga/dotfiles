@@ -1,6 +1,6 @@
-tmux/plugins/
+*tmux/plugins/
 
-alacritty/themes/
+desktop/alacritty/themes/
 *.bak
 
 nvim/.local/
