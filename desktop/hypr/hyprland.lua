@@ -142,10 +142,17 @@ anim("specialWorkspaceOut", 1.2, "emphasizedAccel", "slidevert")
 -- General / input / decoration
 ---------------------------------------------------------------------
 hl.config({
-    -- general = {
-    --     ["col.active_border"]   = "rgba(11ee11ff) rgba(1111eeff) 45deg",
-    --     ["col.inactive_border"] = "rgba(11ee11ff) rgba(1111eeff) 45deg",
-    -- },
+    general = {
+        border_size = 1,
+        -- very faint sky-blue outline (alpha 0x38 = ~22%); inactive is nearly invisible
+        ["col.active_border"]   = "rgba(3d8fe838)",
+        ["col.inactive_border"] = "rgba(3d8fe812)",
+    },
+
+    misc = {
+        disable_splash_rendering = true, -- no splash text on the default background
+        disable_hyprland_logo    = true,
+    },
 
     input = {
         repeat_rate = 35, -- default: 25
@@ -154,7 +161,15 @@ hl.config({
         },
     },
 
-    -- decoration = {
-    --     active_opacity = 0.8, -- 0 - 1.0
-    -- },
+    decoration = {
+        rounding = 12, -- corner radius in px (was 0)
+        -- faint blue glow around windows
+        shadow = {
+            enabled      = true,
+            range        = 18,
+            render_power = 3,
+            color        = "rgba(3d8fe833)",
+        },
+        -- active_opacity = 0.8, -- 0 - 1.0
+    },
 })

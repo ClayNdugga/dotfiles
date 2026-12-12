@@ -99,6 +99,10 @@ link "$DOTFILES/nvim" "$HOME/.config/nvim"
 # tmux
 link "$DOTFILES/tmux/tmux.conf" "$HOME/.tmux.conf"
 
+# zsh + starship prompt
+link "$DOTFILES/zsh/zshrc" "$HOME/.zshrc"
+link "$DOTFILES/zsh/starship.toml" "$HOME/.config/starship.toml"
+
 
 # Uncomment when ready
 # link "$DOTFILES/bash/bashrc" "$HOME/.bashrc"

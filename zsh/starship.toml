@@ -1,0 +1,81 @@
+# ~/.config/starship.toml -> ~/dotfiles/zsh/starship.toml
+# One-line prompt:  <arch>  ~/dotfiles  <branch> main !?  3s ❯
+# Icons are written as \u escapes so they can't get lost when the file is edited.
+# Colors are the blues from the wallpaper (fa.jpg), same as tmux.
+
+"$schema" = 'https://starship.rs/config-schema.json'
+
+add_newline = false
+palette = "molar"
+
+format = """
+${custom.arch}\
+$directory\
+$git_branch\
+$git_state\
+$git_status\
+$python\
+$nodejs\
+$rust\
+$golang\
+$cmd_duration\
+$character"""
+
+[palettes.molar]
+white = "#e6e6e6"
+sky   = "#3d8fe8"
+pale  = "#9fcdf5"
+muted = "#8b95a7"
+red   = "#f38ba8"
+
+# Arch logo at the start of the prompt
+[custom.arch]
+command = ""
+when = true
+symbol = "\uf303 "
+style = "bold sky"
+format = "[$symbol]($style)"
+
+[directory]
+style = "bold white"
+truncation_length = 3
+truncate_to_repo = true        # inside a repo, show the path from the repo root
+read_only = " \uf023"
+
+[git_branch]
+symbol = "\uf418 "
+style = "pale"
+format = "[$symbol$branch]($style) "
+
+[git_state]
+style = "red"
+
+[git_status]
+style = "red"
+format = "([$all_status$ahead_behind]($style) )"
+
+[python]
+style = "muted"
+format = "[$symbol$version( \\($virtualenv\\))]($style) "
+
+[nodejs]
+style = "muted"
+format = "[$symbol$version]($style) "
+
+[rust]
+style = "muted"
+format = "[$symbol$version]($style) "
+
+[golang]
+style = "muted"
+format = "[$symbol$version]($style) "
+
+[cmd_duration]
+min_time = 2000
+style = "muted"
+format = "[$duration]($style) "
+
+[character]
+success_symbol = "[❯](bold sky)"
+error_symbol = "[❯](bold red)"
+vimcmd_symbol = "[❮](bold pale)"

@@ -1,0 +1,36 @@
+# ~/.zshrc -> ~/dotfiles/zsh/zshrc
+
+export PATH="$HOME/.local/bin:$PATH"
+
+# ---- History -----------------------------------------------------------------
+HISTFILE="$HOME/.zsh_history"
+HISTSIZE=50000
+SAVEHIST=50000
+setopt SHARE_HISTORY HIST_IGNORE_ALL_DUPS HIST_IGNORE_SPACE HIST_REDUCE_BLANKS
+
+# ---- Completion --------------------------------------------------------------
+autoload -Uz compinit && compinit
+zstyle ':completion:*' menu select                     # arrow-key menu on <Tab>
+zstyle ':completion:*' matcher-list 'm:{a-z}={A-Za-z}' # case-insensitive
+
+autoload -U +X bashcompinit && bashcompinit
+complete -o nospace -C /usr/bin/terraform terraform
+
+# ---- Plugins -----------------------------------------------------------------
+# Load the first copy found (Arch path, then Debian/Ubuntu path).
+load_plugin() {
+    local name="$1" f
+    for f in "/usr/share/zsh/plugins/$name/$name.zsh" "/usr/share/$name/$name.zsh"; do
+        [[ -r "$f" ]] && { source "$f"; return; }
+    done
+}
+
+# Grey suggestion from history as you type; Right arrow / End accepts it.
+load_plugin zsh-autosuggestions
+ZSH_AUTOSUGGEST_HIGHLIGHT_STYLE='fg=#5c6577'
+
+# ---- Prompt ------------------------------------------------------------------
+command -v starship >/dev/null && eval "$(starship init zsh)"
+
+# Must be loaded last: colors commands as you type (red = not found).
+load_plugin zsh-syntax-highlighting

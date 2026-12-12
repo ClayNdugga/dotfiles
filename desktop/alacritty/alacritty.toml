@@ -7,6 +7,8 @@
 #
 [window]
 opacity = 0.85
+padding = { x = 6, y = 6 }   # space between the text and the window edge, in px
+dynamic_padding = true         # spread leftover pixels evenly so text stays centered
 
 
 # [font]

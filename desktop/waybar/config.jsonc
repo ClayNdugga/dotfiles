@@ -1,133 +1,113 @@
 {
   "layer": "top",
   "position": "top",
-  "height": 40,
-  "spacing": 8,
-  "margin-top": 8,
-  "margin-left": 12,
-  "margin-right": 12,
+  "height": 42,
 
-  "modules-left": [
-    "custom/arch",
-	 "custom/screenshot",
-    "custom/media",
-    "custom/weather"
-  ],
+  // "modules-left":   ["custom/updates", "custom/brightness", "custom/screenshot", "custom/media"],
+  "modules-left":   ["custom/updates", "custom/screenshot", "custom/media"],
+  "modules-center": ["hyprland/workspaces"],
+  "modules-right":  ["bluetooth", "pulseaudio", "network", "battery", "clock"],
 
-  "modules-center": [
-    "hyprland/workspaces"
-  ],
+  // ---- Left ---------------------------------------------------------------
 
-  "modules-right": [
-    "pulseaudio",
-    "network",
-    "battery",
-    "clock",
-    "custom/notification"
-  ],
+  "custom/updates": {
+    "format": "\uf303",
+    "tooltip-format": "Update system packages (pacman + AUR)",
+    "on-click": "alacritty -e zsh -c 'yay -Syu; exec zsh'"
+  },
 
-	"custom/arch": {
-	  "format": "  ",
-	  "on-click": "alacritty -e bash -c 'yay -Syu; exec bash'",
-	  "tooltip-format": "Update system packages (pacman + AUR)"
-	},
+  "custom/brightness": {
+    "exec": "~/.config/waybar/scripts/brightness-label.sh",
+    "interval": 10,
+    "signal": 9,
+    "tooltip-format": "Brightness & night light",
+    "on-click": "~/.config/waybar/scripts/brightness-popup.py",
+    "on-scroll-up": "brightnessctl set +5%",
+    "on-scroll-down": "brightnessctl set 5%-"
+  },
+
   "custom/screenshot": {
-    "format": "  ",
-    "on-click": "grim -g \"$(slurp)\" - | wl-copy",
-    "tooltip-format": "Take a screenshot (select region)"
-  },
-  "custom/media": {
-    "format": "{}",
-    "return-type": "json",
-    "max-length": 40,
-    "exec": "playerctl -a metadata --format '{\"text\": \"{{artist}} — {{title}}\", \"tooltip\": \"{{playerName}} : {{markup_escape(title)}}\", \"alt\": \"{{status}}\", \"class\": \"{{status}}\"}' -F 2>/dev/null",
-    "on-click": "playerctl play-pause",
-    "exec-if": "playerctl status 2>/dev/null | grep -E 'Playing|Paused'"
+    "format": "󰹑",
+    "tooltip-format": "Screenshot region to clipboard",
+    "on-click": "grim -g \"$(slurp)\" - | wl-copy"
   },
 
-  "custom/weather": {
-    "format": " {}",
-    "exec": "curl -s 'wttr.in/?format=%t' 2>/dev/null || echo 'NA °C'",
-    "interval": 600,
-    "return-type": "text"
+  "custom/media": {
+    "format": "󰝚  {}",
+    "return-type": "json",
+    "max-length": 45,
+    "hide-empty-text": true,
+    "exec": "playerctl -a metadata --format '{\"text\": \"{{markup_escape(artist)}} — {{markup_escape(title)}}\", \"tooltip\": \"{{playerName}}: {{markup_escape(title)}}\", \"class\": \"{{lc(status)}}\"}' -F 2>/dev/null",
+    "on-click": "playerctl play-pause",
+    "on-click-right": "playerctl next",
+    "on-click-middle": "playerctl previous"
   },
+
+  // ---- Center -------------------------------------------------------------
 
   "hyprland/workspaces": {
-    "format": "{icon}",
+    "format": "{name}",
     "on-click": "activate",
-    "all-outputs": false,
-    "active-only": false,
-    "format-icons": {
-      "1": "",
-      "2": "",
-      "3": "",
-      "4": "",
-      "5": ""
-    },
-    "persistent-workspaces": {
-		 "*": 5 
-    }
+    "persistent-workspaces": { "*": 5 }
+  },
+
+  // ---- Right --------------------------------------------------------------
+
+  "bluetooth": {
+    "format-on": "󰂯",
+    "format-off": "󰂲",
+    "format-disabled": "󰂲",
+    "format-connected": "󰂱",
+    "tooltip-format-connected": "{device_enumerate}",
+    "tooltip-format-enumerate-connected": "{device_alias}\t{device_battery_percentage}%",
+    "tooltip-format": "Click: connect/disconnect WF-1000XM6\nRight-click: Bluetooth manager",
+    "on-click": "~/.config/waybar/scripts/earbuds.sh",
+    "on-click-right": "blueman-manager"
   },
 
   "pulseaudio": {
-    "format": "  {volume}%",
-    "format-muted": "󰝟 {volume}%",
+    "format": "{icon}  {volume}%",
+    "format-muted": "󰝟  muted",
     "format-icons": {
-      "default": ["", "", ""],
       "headphone": "󰋋",
       "headset": "󰋎",
-      "bluetooth": "󰂯 󰋋"
+      "default": ["", "", ""]
     },
-    "on-click": "pavucontrol"
+    "on-click": "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle",
+    "on-click-right": "pavucontrol"
   },
 
   "network": {
-    "format-wifi": "  {essid}",
-    "format-ethernet": "󰈀 {ifname}",
-    "format-disconnected": "󰤭 Disconnected",
+    "format-wifi": "  {essid}",
+    "format-ethernet": "󰈀",
+    "format-disconnected": "󰤭",
     "tooltip-format": "{ifname}: {ipaddr}/{cidr}",
-    "on-click": "nm-connection-editor"
+    "on-click": "alacritty -e nmtui"
   },
 
   "battery": {
-	  "states": {
-		  "warning": 30,
-		  "critical": 15
-	  },
-	  "format": "{icon} {capacity}%",
-	  "format-charging": "󰂄 {capacity}%",
-	  "format-plugged": "󰂄  {capacity}%",
-	  "format-icons": [
-		  "󰁻",
-		  "󰁼",
-		  "󰁾",
-		  "󰂀",
-		  "󰂂",
-		  "󰁹"
-	  ],
+    "states": { "warning": 30, "critical": 15 },
+    "format": "{icon}  {capacity}%",
+    "format-charging": "󰂄  {capacity}%",
+    "format-plugged": "󰂄  {capacity}%",
+    "format-icons": ["󰁻", "󰁼", "󰁾", "󰂀", "󰂂", "󰁹"]
   },
 
   "clock": {
-    "format": " {:%I:%M %p}",
+    "format": "{:%a %b %d   %I:%M %p}",
     "tooltip-format": "<tt><small>{calendar}</small></tt>",
     "calendar": {
       "mode": "month",
-      "mode-mon-col": 3,
-      "weeks-pos": "right",
       "on-scroll": 1,
       "format": {
-        "months": "<span color='#ffead3'><b>{}</b></span>",
-        "days": "<span color='#ecc6d9'><b>{}</b></span>",
-        "weeks": "<span color='#99ffdd'><b>W{}</b></span>",
-        "weekdays": "<span color='#ffcc66'><b>{}</b></span>",
-        "today": "<span color='#ff6699'><b><u>{}</u></b></span>"
+        "months":   "<b>{}</b>",
+        "weekdays": "<span color='#8a8a8a'>{}</span>",
+        "today":    "<b><u>{}</u></b>"
       }
+    },
+    "actions": {
+      "on-scroll-up": "shift_up",
+      "on-scroll-down": "shift_down"
     }
-  },
-
-  "custom/notification": {
-    "format": "",
-    "on-click": "swaync-client -t",
-    "tooltip": false
   }
 }
